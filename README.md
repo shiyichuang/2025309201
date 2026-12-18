@@ -199,10 +199,10 @@ cd "02_源码/App端（Android WebView工程）" && bash build_apk.sh
 
 ## 十、GitHub 代码仓库
 
-本仓库已推送至 GitHub：<https://github.com/shiyichuang/picknote-uniapp>（公开仓库，分支 `main`，标签 `v1.0.0`）。
+本仓库已推送至 GitHub：<https://github.com/shiyichuang/2025309201>（公开仓库，分支 `main`，标签 `v1.0.0`）。
 
 ```bash
-git clone https://github.com/shiyichuang/picknote-uniapp.git
+git clone https://github.com/shiyichuang/2025309201.git
 ```
 
 交付包内同时保留完整本地仓库副本 `07_GitHub仓库/PickNote/`（remote `origin` 即上述地址）。仓库包含源码、构建脚本、可运行产物（H5 / 小程序 / Android APK）与测试日志；完整报告、演示图文说明与全部截图随课程提交压缩包提供。

@@ -73,6 +73,6 @@
   - 实时同步限单实例 Node 进程 + JSON 文件存储，不支持多实例集群/数据库级事务。
 
 十、GitHub 仓库
-  - 已推送到 GitHub 公开仓库：https://github.com/shiyichuang/picknote-uniapp
+  - 已推送到 GitHub 公开仓库：https://github.com/shiyichuang/2025309201
   - 分支 main、标签 v1.0.0；交付包内保留本地仓库副本 07_GitHub仓库/PickNote/（origin 已指向远程）。
   - 仓库含源码、构建脚本、可运行产物与测试日志；完整报告、演示图文说明与全部截图在提交压缩包内。

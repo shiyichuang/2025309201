@@ -27,7 +27,7 @@
 ├─ 04_测试记录/                    接口/同步日志、两端走查日志与截图、App 构建日志
 ├─ 05_演示材料/                    演示图文说明（HTML）＋ 演示脚本（MD）
 ├─ 06_设计源文件/                  结构图/流程图脚本、SVG 与 TabBar 图标源文件
-├─ 07_GitHub仓库/PickNote/         已初始化并提交的 Git 仓库（见第十节）
+├─ 07_GitHub仓库/PickNote/         已推送的 Git 仓库副本（见第十节）
 └─ tools/                          H5/小程序/同步回归脚本、构建补丁
 ```
 
@@ -199,19 +199,13 @@ cd "02_源码/App端（Android WebView工程）" && bash build_apk.sh
 
 ## 十、GitHub 代码仓库
 
-本目录即 PickNote 的 Git 仓库根目录（分支 `main`，已提交源码、构建脚本、可运行产物与测试日志，标签 `v1.0.0`）；在交付包中位于 `07_GitHub仓库/PickNote/`。
-
-由于当前环境没有 GitHub 账号授权（无 token / SSH key / gh 登录），未在 github.com 上创建远程仓库或推送。请在已登录 GitHub 的机器上执行：
+本仓库已推送至 GitHub：<https://github.com/shiyichuang/picknote-uniapp>（公开仓库，分支 `main`，标签 `v1.0.0`）。
 
 ```bash
-# 在 GitHub 网页新建空仓库 picknote-uniapp（不要勾选初始化 README），然后：
-git remote add origin https://github.com/<你的GitHub用户名>/picknote-uniapp.git
-git branch -M main
-git push -u origin main
-git push origin v1.0.0
+git clone https://github.com/shiyichuang/picknote-uniapp.git
 ```
 
-也可直接 `git clone PickNote picknote` 得到带完整历史的本地副本。若提供 GitHub Personal Access Token 或完成 `gh auth login`，可继续代为创建仓库并推送。
+交付包内同时保留完整本地仓库副本 `07_GitHub仓库/PickNote/`（remote `origin` 即上述地址）。仓库包含源码、构建脚本、可运行产物（H5 / 小程序 / Android APK）与测试日志；完整报告、演示图文说明与全部截图随课程提交压缩包提供。
 
 ## 十一、已知限制（如实说明）
 

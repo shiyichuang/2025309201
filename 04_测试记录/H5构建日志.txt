@@ -1,0 +1,20 @@
+拾光笔记 H5 构建日志
+执行日期：2026-12-18（含多端实时同步/冲突处理）
+环境：Windows 11 / Node.js v22.23.4 / @vue/cli-service 4.5.19 / uni-app 2.0.2-5030920261208001
+命令：npm run build:h5
+
+
+> picknote@1.0.0 build:h5
+> cross-env UNI_CLI_CONTEXT=. NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider UNI_PLATFORM=h5 vue-cli-service uni-build
+
+
+​当前应用未配置 appid，无法使用 uni 统计，详情参考：https://ask.dcloud.net.cn/article/36303​
+
+
+-  Start to compile the current project to the h5 platform...
+[BABEL] Note: The code generator has deoptimised the styling of C:\Users\ASUS\Desktop\移动应用开发\移动应用开发期末\2025309201-郭宏昊-拾光笔记\02_源码\uni-app端（npm工程）\node_modules\@dcloudio\uni-h5\dist\index.umd.min.js as it exceeds the max of 500KB.
+ DONE  Compiled successfully in 5967ms16:58:28
+
+ DONE  Build complete. The dist\build\h5 directory is ready to be deployed.
+
+欢迎将web站点部署到uniCloud前端网页托管平台，高速、免费、安全、省心，详见：https://uniapp.dcloud.io/uniCloud/hosting

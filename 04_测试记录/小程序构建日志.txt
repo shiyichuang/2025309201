@@ -1,0 +1,23 @@
+拾光笔记 微信小程序构建日志
+执行日期：2026-12-18（含 BUG-06 兼容补丁与实时同步/冲突处理）
+环境：Windows 11 / Node.js v22.23.4 / @vue/cli-service 4.5.19 / uni-app 2.0.2-5030920261208001
+命令：npm run build:mp-weixin（构建后自动执行 tools/patch-mp-dom-exception.js）
+
+
+> picknote@1.0.0 build:mp-weixin
+> cross-env UNI_CLI_CONTEXT=. NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider UNI_PLATFORM=mp-weixin vue-cli-service uni-build && node ../../tools/patch-mp-dom-exception.js
+
+
+​当前应用未配置 appid，无法使用 uni 统计，详情参考：https://ask.dcloud.net.cn/article/36303​
+
+There are differences in the implementation mechanism of the browser kernels and custom components of each mini-program, and there may be compatibility issues with styles and layouts, please refer to: https://uniapp.dcloud.io/matter?id=mp
+
+-  Start to compile the current project to the mp-weixin platform...
+(node:12648) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:12648) [DEP0055] DeprecationWarning: The `util.isRegExp` API is deprecated. Please use `arg instanceof RegExp` instead.
+ DONE  Compiled successfully in 3375ms16:58:36
+
+ DONE  Build complete. The dist\build\mp-weixin directory is ready to be deployed.
+Run method: open Weixin Mini Program Devtools, import dist\build\mp-weixin run.
+[patch-mp-dom-exception] 已注入 DOMException 兼容语句：C:\Users\ASUS\Desktop\移动应用开发\移动应用开发期末\2025309201-郭宏昊-拾光笔记\02_源码\uni-app端（npm工程）\dist\build\mp-weixin\app.js

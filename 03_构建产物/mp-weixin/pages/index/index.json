@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "拾光笔记",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "note-card": "/components/note-card",
+    "empty-state": "/components/empty-state"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+unpackage/
+build/
+tools/out/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

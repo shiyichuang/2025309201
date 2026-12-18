@@ -1,0 +1,26 @@
+接口非法输入验证记录（绕过界面，直接用 curl 提交）
+环境：Windows 11 / Node 22.23.4 / 后端 http://localhost:3000（演示库）
+时间：2026-12-11 22:18:34
+说明：以下 4 组请求均跳过前端页面校验，用于证明服务端才是可信校验点。
+================================================================
+
+[1] 注册：用户名 2 位 + 密码纯数字（期望 400）
+$ curl -s -X POST /api/auth/register -d {"username":"ab","password":"123"}
+{"code":"VALIDATION_FAILED","message":"请检查填写内容","fields":{"username":"用户名需为 4-16 位，字母开头，仅可含字母、数字、下划线","password":"密码需为 6-20 位，且同时包含字母和数字"}}
+
+[2] 正文 2001 字（超出 2000 上限，期望 400）
+$ curl -s -X POST /api/notes -H "Authorization: Bearer <demo_token>" -d {title, content:2001 字}
+{"code":"VALIDATION_FAILED","message":"请检查笔记内容","fields":{"content":"正文最多 2000 个字符"}}
+
+[3] 用户 bobcat 用本人令牌读取 demo 的笔记 1（期望 403 FORBIDDEN）
+$ curl -s /api/notes/1 -H "Authorization: Bearer <bob_token>"
+{"code":"FORBIDDEN","message":"无权访问该笔记"}
+[3b] 同一令牌修改 demo 的笔记 1（期望 403）
+{"code":"FORBIDDEN","message":"无权访问该笔记"}
+
+[4] 不带令牌访问受保护接口（期望 401 UNAUTHORIZED）
+$ curl -s /api/notes
+{"code":"UNAUTHORIZED","message":"登录状态已失效，请重新登录"}
+
+结论：以上 4 组非法请求全部被服务端拒绝（400 / 403 / 401），演示库数据未被篡改，
+      说明客户端校验可以被绕过，服务端 validate.js 与 ownerId 过滤才是最终防线。

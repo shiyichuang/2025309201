@@ -1,0 +1,15 @@
+{
+  "name": "picknote-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾光笔记回归走查脚本：H5（Playwright + 本机 Edge）与微信小程序（miniprogram-automator + 微信开发者工具）",
+  "scripts": {
+    "test:h5": "node flow-h5.js",
+    "test:mp": "node flow-mp.js",
+    "test:sync": "node sync-h5.js"
+  },
+  "dependencies": {
+    "miniprogram-automator": "0.13.0",
+    "playwright-core": "1.66.1"
+  }
+}

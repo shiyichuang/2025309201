@@ -1,0 +1,48 @@
+拾光笔记 Android 安装包构建与校验日志
+执行日期：2026-12-18
+环境：Windows 11 / JDK 25 (Oracle) / Android SDK build-tools 34.0.0 / platforms android-34 / Python 3.13
+源码：02_源码/App端（Android WebView工程）
+产物：03_构建产物/app/PickNote-v1.0.0.apk
+
+[1] 构建命令：在 02_源码/App端（Android WebView工程） 执行 bash build_apk.sh
+    aapt2 compile/link -> javac -> d8 -> 合并 classes.dex -> zipalign -> apksigner sign -> apksigner verify
+    结果：DONE；Verifies；v1/v2/v3 签名方案均通过
+
+[2] 文件信息
+    大小: 309412 字节
+    SHA-256: aa52ef430d0c7c50e531a627e968e56671382a94d0510d4181a7fe2ca9922f52
+
+[3] aapt2 dump badging
+    package: name='com.picknote.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+    sdkVersion:'21'
+    targetSdkVersion:'34'
+    uses-permission: name='android.permission.INTERNET'
+    uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+    application-label:'拾光笔记'
+    launchable-activity: name='com.picknote.app.MainActivity'  label='拾光笔记' icon=''
+
+[4] apksigner verify --print-certs
+    Verifies
+    Verified using v1 scheme (JAR signing): true
+    Verified using v2 scheme (APK Signature Scheme v2): true
+    Verified using v3 scheme (APK Signature Scheme v3): true
+    Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+    Number of signers: 1
+    Signer #1 certificate DN: CN=PickNote, OU=Course Project, O=Sunshine University, L=Fuzhou, ST=Fujian, C=CN
+    Signer #1 certificate SHA-256 digest: 5701dd68d904411e9c94b362137adcc16f172c794b63846fc13661c4b04104d8
+    Signer #1 certificate SHA-1 digest: a0958cd181ca5e19647312023cebc87b54ecb4d8
+    Signer #1 certificate MD5 digest: d39a980491e4ed08b2ac02e1c5c01c72
+
+[5] APK 内置文件（节选）
+         2624  1980-01-01 08:00   AndroidManifest.xml
+        10910  1980-01-01 08:00   res/drawable/ic_launcher.png
+          588  1980-01-01 08:00   resources.arsc
+          544  1980-01-01 08:00   assets/www/index.html
+        21302  1980-01-01 08:00   assets/www/static/js/index.2ee67d76.js
+        12731  1980-01-01 08:00   assets/www/static/js/pages-edit-edit.d3e293b4.js
+        18546  1980-01-01 08:00   assets/www/static/js/pages-index-index.6215f326.js
+        10648  2026-12-18 16:45   classes.dex
+
+[6] 设备运行
+    未执行：本机没有 Android 真机，也未安装模拟器系统镜像（仅完成结构、签名与内置资源校验）。
+    安装命令：adb install -r 03_构建产物/app/PickNote-v1.0.0.apk
